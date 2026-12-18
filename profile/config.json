@@ -62,25 +62,25 @@
   ],
   "projects": [
     {
-      "name": "PolicyGuard AI",
+      "name": "Jatin Kapoor",
       "url": "https://yashportfolio.22web.org",
-      "description": "Reads privacy policies and contracts with AI risk detection and live risk scores.",
-      "language": "TypeScript",
-      "tags": ["React", "Node.js", "OpenAI"]
+      "description": "Consultant website built for Jatin Kapoor with clean UI and responsive layout.",
+      "language": "JavaScript",
+      "tags": ["Consultant", "HTML", "CSS"]
     },
     {
-      "name": "Release Risk Heatmap",
-      "url": "https://yashportfolio.22web.org",
-      "description": "Random Forest model classifying software releases by risk on a live heatmap.",
-      "language": "Python",
-      "tags": ["FastAPI", "scikit-learn", "PostgreSQL"]
+      "name": "sahil-maths",
+      "url": "https://github.com/yashmaradiya9265-lab/sahil-maths",
+      "description": "Tuition website for Sahil Maths featuring course details and interactive UI.",
+      "language": "JavaScript",
+      "tags": ["Tuition", "JavaScript", "HTML"]
     },
     {
-      "name": "StarCloset Myntra",
-      "url": "https://yashportfolio.22web.org",
-      "description": "Conversational AI stylist building head-to-toe outfits by occasion and budget.",
-      "language": "Go",
-      "tags": ["Gin", "Redis", "LLM"]
+      "name": "aman-portfolio",
+      "url": "https://github.com/yashmaradiya9265-lab/aman-portfolio",
+      "description": "Dynamic 3D portfolio website with interactive animations and modern layout.",
+      "language": "HTML",
+      "tags": ["Dynamic", "3D", "Portfolio"]
     },
     {
       "name": "zenith-infra",

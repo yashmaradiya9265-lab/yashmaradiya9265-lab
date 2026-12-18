@@ -854,8 +854,8 @@ async function renderProjectCard(proj, idx, mode) {
   const body = `
     <rect x="28" y="28" width="10" height="10" rx="2" class="acc"/>
     <text x="46" y="38" font-size="17" font-weight="700" class="txt">${esc(proj.name)}</text>
-    <circle cx="${W - 110}" cy="33" r="5" fill="${t.squares[3]}"/>
-    <text x="${W - 98}" y="38" font-size="12.5" class="sec">${esc(proj.language)}</text>
+    <circle cx="${W - 126}" cy="33" r="5" fill="${t.squares[3]}"/>
+    <text x="${W - 114}" y="38" font-size="12.5" class="sec">${esc(proj.language)}</text>
     <text x="28" y="76" font-size="13.5" class="sec">${esc(lines[0] || '')}</text>
     ${lines[1] ? `<text x="28" y="98" font-size="13.5" class="sec">${esc(lines[1])}</text>` : ''}
     ${tagsSvg}
