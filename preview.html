@@ -12,12 +12,12 @@
     .pane.light { background: #ffffff; color: #1f2328; border-color: #d0d7de; }
     .pane-title { font-size: 13px; font-weight: 600; margin-bottom: 16px; opacity: 0.75; }
     .readme { width: 100%; max-width: 896px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .readme img { display: block; height: auto; }
-    .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: nowrap; }
-    .row a, .row img { display: block; }
-    .pair > * { width: 49%; }
+    .readme img { display: block; max-width: 100%; height: auto; }
+    .row { width: 100%; min-width: 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: nowrap; }
+    .row a, .row img { display: block; min-width: 0; }
+    .pair > * { width: calc(50% - 6px); flex: 0 0 calc(50% - 6px); }
     .pair img { width: 100%; }
-    .links > * { width: 23.5%; }
+    .links > * { width: calc(25% - 9px); flex: 0 0 calc(25% - 9px); }
     .links img { width: 100%; }
     .full { width: 100%; }
   </style>
