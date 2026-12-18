@@ -234,10 +234,10 @@ async function loadFaceGrid() {
   const meta = await img.metadata();
   const w = meta.width || 800;
   const h = meta.height || 800;
-  // Crop upper-center square focused on face + collar
-  const cropSize = Math.round(Math.min(w, h) * 0.54);
+  // Frame full headshot (head, hair, and collar/shoulders)
+  const cropSize = Math.round(Math.min(w, h) * 0.96);
   const left = Math.max(0, Math.round((w - cropSize) / 2));
-  const top = Math.max(0, Math.round(h * 0.015));
+  const top = Math.max(0, Math.round(h * 0.01));
   const { data } = await img
     .extract({ left, top, width: cropSize, height: cropSize })
     .resize(40, 40, { fit: 'cover' })
@@ -245,19 +245,44 @@ async function loadFaceGrid() {
     .raw()
     .toBuffer({ resolveWithObject: true });
 
+  const isPlain = (idx) => {
+    const r = data[idx];
+    const g = data[idx + 1];
+    const b = data[idx + 2];
+    const a = data[idx + 3];
+    return a < 40 || (r > 238 && g > 238 && b > 238) || (r < 16 && g < 16 && b < 16);
+  };
+
+  // Flood-fill from image borders so outer background becomes empty squares while inner shirt stays visible
+  const bg = new Uint8Array(40 * 40);
+  const queue = [];
+  for (let i = 0; i < 40; i++) {
+    queue.push(i, 39 * 40 + i, i * 40, i * 40 + 39);
+  }
+  while (queue.length > 0) {
+    const p = queue.pop();
+    if (bg[p]) continue;
+    if (!isPlain(p * 4)) continue;
+    bg[p] = 1;
+    const r = Math.floor(p / 40);
+    const c = p % 40;
+    if (r > 0) queue.push((r - 1) * 40 + c);
+    if (r < 39) queue.push((r + 1) * 40 + c);
+    if (c > 0) queue.push(r * 40 + (c - 1));
+    if (c < 39) queue.push(r * 40 + (c + 1));
+  }
+
   const grid = [];
   for (let row = 0; row < 40; row++) {
     const line = [];
     for (let col = 0; col < 40; col++) {
-      const idx = (row * 40 + col) * 4;
+      const p = row * 40 + col;
+      const idx = p * 4;
       const r = data[idx];
       const g = data[idx + 1];
       const b = data[idx + 2];
-      const a = data[idx + 3];
-      // Plain background detection (black or near-white plain background)
-      const isBg = a < 40 || (r < 18 && g < 18 && b < 18) || (r > 246 && g > 246 && b > 246);
       const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-      line.push({ isBg, lum });
+      line.push({ isBg: bg[p] === 1, lum });
     }
     grid.push(line);
   }
