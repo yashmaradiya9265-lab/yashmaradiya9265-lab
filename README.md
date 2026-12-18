@@ -14,12 +14,12 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-heading-light.svg"><img src="profile/cards/projects-heading-light.svg" alt="Featured Projects" width="100%"></picture>
 
 <p align="center">
-  <a href="https://yashportfolio.22web.org"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img src="profile/cards/project-1-light.svg" alt="Jatin Kapoor" width="49%"></picture></a>
+  <a href="https://jatinkapoor.solutions"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg"><img src="profile/cards/project-1-light.svg" alt="Jatin Kapoor" width="49%"></picture></a>
   <a href="https://github.com/yashmaradiya9265-lab/sahil-maths"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg"><img src="profile/cards/project-2-light.svg" alt="sahil-maths" width="49%"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/yashmaradiya9265-lab/aman-portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img src="profile/cards/project-3-light.svg" alt="aman-portfolio" width="49%"></picture></a>
+  <a href="https://amanmishra.work"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg"><img src="profile/cards/project-3-light.svg" alt="aman-portfolio" width="49%"></picture></a>
   <a href="https://github.com/yashmaradiya9265-lab/zenith-infra"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg"><img src="profile/cards/project-4-light.svg" alt="zenith-infra" width="49%"></picture></a>
 </p>
 

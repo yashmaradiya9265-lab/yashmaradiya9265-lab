@@ -63,7 +63,7 @@
   "projects": [
     {
       "name": "Jatin Kapoor",
-      "url": "https://yashportfolio.22web.org",
+      "url": "https://jatinkapoor.solutions",
       "description": "Consultant website built for Jatin Kapoor with clean UI and responsive layout.",
       "language": "JavaScript",
       "tags": ["Consultant", "HTML", "CSS"]
@@ -77,7 +77,7 @@
     },
     {
       "name": "aman-portfolio",
-      "url": "https://github.com/yashmaradiya9265-lab/aman-portfolio",
+      "url": "https://amanmishra.work",
       "description": "Dynamic 3D portfolio website with interactive animations and modern layout.",
       "language": "HTML",
       "tags": ["Dynamic", "3D", "Portfolio"]
