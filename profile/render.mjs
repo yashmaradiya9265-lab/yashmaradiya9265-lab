@@ -234,13 +234,15 @@ async function loadFaceGrid() {
   const meta = await img.metadata();
   const w = meta.width || 800;
   const h = meta.height || 800;
-  // Frame full headshot (head, hair, and collar/shoulders)
-  const cropSize = Math.round(Math.min(w, h) * 0.96);
+  // Tighter crop on face, hair, and collar so facial features get maximum 40x40 resolution
+  const cropSize = Math.round(Math.min(w, h) * 0.72);
   const left = Math.max(0, Math.round((w - cropSize) / 2));
-  const top = Math.max(0, Math.round(h * 0.01));
+  const top = Math.max(0, Math.round(h * 0.015));
   const { data } = await img
     .extract({ left, top, width: cropSize, height: cropSize })
-    .resize(40, 40, { fit: 'cover' })
+    .sharpen({ sigma: 1.6 })
+    .normalise()
+    .resize(40, 40, { fit: 'cover', kernel: sharp.kernel.lanczos3 })
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
@@ -250,7 +252,7 @@ async function loadFaceGrid() {
     const g = data[idx + 1];
     const b = data[idx + 2];
     const a = data[idx + 3];
-    return a < 40 || (r > 238 && g > 238 && b > 238) || (r < 16 && g < 16 && b < 16);
+    return a < 40 || (r > 236 && g > 236 && b > 236) || (r < 14 && g < 14 && b < 14);
   };
 
   // Flood-fill from image borders so outer background becomes empty squares while inner shirt stays visible
@@ -281,7 +283,9 @@ async function loadFaceGrid() {
       const r = data[idx];
       const g = data[idx + 1];
       const b = data[idx + 2];
-      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      const rawLum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      // S-curve contrast boost so eyes, eyebrows, mustache, and jawline read sharply
+      const lum = Math.min(1, Math.max(0, 0.5 + (rawLum - 0.5) * 1.35));
       line.push({ isBg: bg[p] === 1, lum });
     }
     grid.push(line);
@@ -293,8 +297,8 @@ const faceGrid = await loadFaceGrid();
 
 // 7 shades for face portrait in light & dark modes
 const FACE_SHADES = {
-  light: ['#F1E2DD', '#F9DAD5', '#F7C6BF', '#F2A399', '#F08A80', '#E1141A', '#BA0F14', '#9A0B10'],
-  dark: ['#24100F', '#420A0E', '#5A0D12', '#7A1016', '#9A1218', '#C4131A', '#E1141A', '#FF5A5E'],
+  light: ['#F1E2DD', '#FBE0DC', '#F7C6BF', '#F29F95', '#E86C63', '#D1191F', '#A30C12', '#6E0509'],
+  dark: ['#24100F', '#3A090D', '#580D12', '#7E1016', '#A8141B', '#DC1920', '#FF5257', '#FF8A8E'],
 };
 
 function getFaceColor(cell, mode) {
