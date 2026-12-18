@@ -1,0 +1,115 @@
+{
+  "username": "yashmaradiya9265-lab",
+  "shortName": "YASH",
+  "role": "Full-Stack Developer & API Integration Specialist",
+  "location": "Ahmedabad, India",
+  "photo": "profile/photo.jpg",
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  },
+  "about": [
+    {
+      "message": "building PolicyGuard AI, privacy risk analyzer across web & mobile",
+      "date": "Today"
+    },
+    {
+      "message": "learning MCA & ML systems at Gujarat Technological University",
+      "date": "This week"
+    },
+    {
+      "message": "shipped StarCloset Myntra, Top 100 Myntra WeForShe HackerRamp 2026",
+      "date": "Last month"
+    },
+    {
+      "message": "solved 1200+ DSA problems across LeetCode, CodeChef & GFG",
+      "date": "2026"
+    },
+    {
+      "message": "init: BCA graduate, full-stack & API specialist, Ahmedabad",
+      "date": "2023"
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "JavaScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Python",
+    "FastAPI",
+    "Go",
+    "Spring Boot",
+    "MongoDB",
+    "PostgreSQL",
+    "Redis",
+    "Docker",
+    "Tailwind CSS",
+    "Electron",
+    "Git"
+  ],
+  "projects": [
+    {
+      "name": "PolicyGuard AI",
+      "url": "https://yashportfolio.22web.org",
+      "description": "Reads privacy policies and contracts with AI risk detection and live risk scores.",
+      "language": "TypeScript",
+      "tags": ["React", "Node.js", "OpenAI"]
+    },
+    {
+      "name": "Release Risk Heatmap",
+      "url": "https://yashportfolio.22web.org",
+      "description": "Random Forest model classifying software releases by risk on a live heatmap.",
+      "language": "Python",
+      "tags": ["FastAPI", "scikit-learn", "PostgreSQL"]
+    },
+    {
+      "name": "StarCloset Myntra",
+      "url": "https://yashportfolio.22web.org",
+      "description": "Conversational AI stylist building head-to-toe outfits by occasion and budget.",
+      "language": "Go",
+      "tags": ["Gin", "Redis", "LLM"]
+    },
+    {
+      "name": "zenith-infra",
+      "url": "https://github.com/yashmaradiya9265-lab/zenith-infra",
+      "description": "Modern TypeScript infrastructure and scalable web system architecture.",
+      "language": "TypeScript",
+      "tags": ["TypeScript", "Systems", "APIs"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Portfolio",
+      "url": "https://yashportfolio.22web.org",
+      "icon": "portfolio"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/yashmaradiya9265-lab",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/yash-maradiya",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:yashmaradiya9265@gmail.com",
+      "icon": "email"
+    }
+  ]
+}

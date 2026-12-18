@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GitHub Profile README Preview — Yash Maradiya</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: #1e1e22; color: #eee; padding: 32px 16px; }
+    .stack { max-width: 1900px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; align-items: center; }
+    .pane { width: 100%; max-width: 960px; border-radius: 12px; padding: 24px 32px; border: 1px solid #30363d; }
+    .pane.dark { background: #0d1117; color: #e6edf3; }
+    .pane.light { background: #ffffff; color: #1f2328; border-color: #d0d7de; }
+    .pane-title { font-size: 13px; font-weight: 600; margin-bottom: 16px; opacity: 0.75; }
+    .readme { width: 100%; max-width: 896px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .readme img { display: block; height: auto; }
+    .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: nowrap; }
+    .row a, .row img { display: block; }
+    .pair > * { width: 49%; }
+    .pair img { width: 100%; }
+    .links > * { width: 23.5%; }
+    .links img { width: 100%; }
+    .full { width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="stack">
+    <section class="pane dark">
+      <div class="pane-title">Dark mode — GitHub README width (896px)</div>
+      <div class="readme" id="dark-readme"></div>
+    </section>
+    <section class="pane light">
+      <div class="pane-title">Light mode — GitHub README width (896px)</div>
+      <div class="readme" id="light-readme"></div>
+    </section>
+  </div>
+  <script>
+    function buildReadme(mode) {
+      return `
+        <img class="full" src="profile/cards/header-${mode}.svg" alt="Header">
+        <img class="full" src="profile/cards/about-${mode}.svg" alt="About">
+        <img class="full" src="profile/cards/stack-${mode}.svg" alt="Stack">
+        <div class="row pair">
+          <img src="profile/cards/stats-${mode}.svg" alt="Stats">
+          <img src="profile/cards/languages-${mode}.svg" alt="Languages">
+        </div>
+        <img class="full" src="profile/cards/streak-${mode}.svg" alt="Streak">
+        <img class="full" src="profile/cards/projects-heading-${mode}.svg" alt="Projects">
+        <div class="row pair">
+          <a href="https://yashportfolio.22web.org" target="_blank"><img src="profile/cards/project-1-${mode}.svg" alt="PolicyGuard AI"></a>
+          <a href="https://yashportfolio.22web.org" target="_blank"><img src="profile/cards/project-2-${mode}.svg" alt="Release Risk Heatmap"></a>
+        </div>
+        <div class="row pair">
+          <a href="https://yashportfolio.22web.org" target="_blank"><img src="profile/cards/project-3-${mode}.svg" alt="StarCloset Myntra"></a>
+          <a href="https://github.com/yashmaradiya9265-lab/zenith-infra" target="_blank"><img src="profile/cards/project-4-${mode}.svg" alt="zenith-infra"></a>
+        </div>
+        <div class="row links">
+          <a href="https://yashportfolio.22web.org" target="_blank"><img src="profile/cards/link-1-${mode}.svg" alt="Portfolio"></a>
+          <a href="https://github.com/yashmaradiya9265-lab" target="_blank"><img src="profile/cards/link-2-${mode}.svg" alt="GitHub"></a>
+          <a href="https://www.linkedin.com/in/yash-maradiya" target="_blank"><img src="profile/cards/link-3-${mode}.svg" alt="LinkedIn"></a>
+          <a href="mailto:yashmaradiya9265@gmail.com"><img src="profile/cards/link-4-${mode}.svg" alt="Email"></a>
+        </div>
+        <img class="full" src="profile/cards/footer-${mode}.svg" alt="Footer">
+      `;
+    }
+    document.getElementById('dark-readme').innerHTML = buildReadme('dark');
+    document.getElementById('light-readme').innerHTML = buildReadme('light');
+  </script>
+</body>
+</html>
