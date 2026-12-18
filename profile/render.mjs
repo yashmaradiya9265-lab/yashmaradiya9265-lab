@@ -214,7 +214,7 @@ const PIXEL_FONT = {
   P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
   Q: ['01110', '10001', '10001', '10001', '10101', '10010', '01101'],
   R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
-  S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
+  S: ['01110', '10001', '10000', '01110', '00001', '10001', '01110'],
   T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
   U: ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
   V: ['10001', '10001', '10001', '10001', '10001', '01010', '00100'],
@@ -439,11 +439,11 @@ async function renderHeader(mode) {
       const baseFill = t.squares[bgLevel];
       if (isNameCell[r][c]) {
         const delay = (0.15 + c * 0.055 + r * 0.02).toFixed(2);
-        const litFill = mode === 'dark' ? t.squares[4] : t.squares[3];
+        const litFill = mode === 'dark' ? '#FF3B41' : t.squares[3];
         nameRects += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${baseFill}"/>`;
         nameRects += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${litFill}" style="animation:nameGlow 12s ${delay}s infinite"/>`;
       } else {
-        nameRects += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${baseFill}"/>`;
+        nameRects += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${baseFill}" opacity="0.85"/>`;
       }
     }
   }
